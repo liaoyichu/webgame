@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>二维撞装车模拟器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ui">
+    <div class="info">
+      <div class="stats">
+        <span id="player-speed">速度: 0 km/h</span>
+        <span id="player-health">生命值: 100%</span>
+        <span id="audio-status" style="color: #f39c12;">🔇 音效未启用</span>
+      </div>
+      <div class="controls">
+        <p>控制方式:</p>
+        <p>↑/W - 加速</p>
+        <p>↓/S - 刹车/倒车</p>
+        <p>←/A - 左转</p>
+        <p>→/D - 右转</p>
+        <p>R - 重置车辆</p>
+        <p style="color: #f39c12; margin-top: 8px;">首次按键启用音效</p>
+      </div>
+      <div class="buttons">
+        <button id="add-car">添加车辆</button>
+        <button id="reset">重置</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="touch-controls-left">
+    <div class="touch-btn-vertical-group">
+      <div class="touch-btn touch-up" data-key="ArrowUp">↑</div>
+      <div class="touch-btn touch-down" data-key="ArrowDown">↓</div>
+    </div>
+  </div>
+  
+  <div class="touch-controls-right">
+    <div class="touch-btn-horizontal-group">
+      <div class="touch-btn touch-left" data-key="ArrowLeft">←</div>
+      <div class="touch-btn touch-right" data-key="ArrowRight">→</div>
+    </div>
+    
+    <div class="touch-actions-group">
+      <button class="touch-action-btn" id="touch-reset">重置</button>
+      <button class="touch-action-btn" id="touch-add-car">添加车辆</button>
+    </div>
+  </div>
+  
+  <canvas id="game"></canvas>
+  <div id="audio-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; transition: opacity 0.3s;">
+    <div style="text-align: center; color: white; padding: 20px; max-width: 90%;">
+      <div style="font-size: 48px; margin-bottom: 20px;">🎮</div>
+      <h2 style="font-size: 24px; margin-bottom: 15px;">准备开始游戏</h2>
+      <p style="font-size: 16px; opacity: 0.8; margin-bottom: 25px;">点击下方按钮启用声音和控制系统</p>
+      <button id="audio-enable-btn" style="padding: 15px 40px; font-size: 18px; background: #4a9eff; color: white; border: none; border-radius: 25px; cursor: pointer; transition: transform 0.2s, background 0.2s;">
+        开始游戏
+      </button>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="game.js"></script>
+  <script>
+    // 移动端优化的音频启用
+    const overlay = document.getElementById('audio-overlay');
+    const enableBtn = document.getElementById('audio-enable-btn');
+    
+    if (enableBtn) {
+      enableBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (overlay) {
+          overlay.style.opacity = '0';
+          setTimeout(() => {
+            if (overlay) overlay.style.display = 'none';
+          }, 300);
+        }
+      });
+      
+      enableBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (overlay) {
+          overlay.style.opacity = '0';
+          setTimeout(() => {
+            if (overlay) overlay.style.display = 'none';
+          }, 300);
+        }
+      });
+    }
+    
+    // 点击遮罩层也触发
+    if (overlay) {
+      overlay.addEventListener('touchstart', function(e) {
+        this.style.opacity = '0';
+        setTimeout(() => {
+          this.style.display = 'none';
+        }, 300);
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
